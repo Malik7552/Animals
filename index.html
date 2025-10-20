@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موسوعة الحيوانات</title>
+<style>
+body { font-family: Arial; background:#a0e7a0; text-align:center; padding:20px; }
+h1 { margin-bottom:20px; }
+button { padding:10px 20px; margin:5px; cursor:pointer; border-radius:10px; }
+.gallery { display:flex; justify-content:center; gap:10px; margin-bottom:20px; flex-wrap:wrap;}
+.gallery img { width:120px; height:120px; object-fit:cover; cursor:pointer; border:2px solid white; border-radius:10px; }
+.info { background:white; padding:15px; border-radius:10px; display:inline-block; text-align:left; max-width:400px; }
+.info img { width:100%; border-radius:10px; margin-bottom:10px; }
+</style>
+</head>
+<body>
+
+<h1>اضغط على أي حيوان لمعرفة معلوماته</h1>
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('en')">English</button>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="info" id="infoCard">
+<img id="animalImg" src="" alt="">
+<h2 id="animalName"></h2>
+<p id="animalInfo"></p>
+</div>
+
+<script>
+let lang='ar';
+const animals = {
+cat:{ar:{name:'قطة',img:'https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg',info:'العمر: 2-15 سنة\nالغذاء: لحوم و طعام القطط\nالسلوك: تحب النوم واللعب\nالصفات: ذكية، مرنة، سريعة الحركة، اجتماعية أحيانًا'} ,en:{name:'Cat',img:'https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg',info:'Age: 2-15 years\nFood: Meat and cat food\nBehavior: Likes sleeping and playing\nFeatures: Intelligent, flexible, agile, sometimes social'}},
+dog:{ar:{name:'كلب',img:'https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg',info:'العمر: 10-13 سنة\nالغذاء: لحوم وطعام الكلاب\nالسلوك: وفي، ودود، نشيط\nالصفات: ذكي، حارس ممتاز، اجتماعي، يحب اللعب'} ,en:{name:'Dog',img:'https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg',info:'Age: 10-13 years\nFood: Meat and dog food\nBehavior: Loyal, friendly, active\nFeatures: Intelligent, great guard, social, playful'}},
+lion:{ar:{name:'أسد',img:'https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg',info:'العمر: 10-14 سنة\nالغذاء: لحوم\nالسلوك: قوي، شجاع، اجتماعي مع القطيع\nالصفات: ملك الغابة، صياد ماهر، قائد'} ,en:{name:'Lion',img:'https://upload.wikimedia.org/wikipedia/commons/7/73/Lion_waiting_in_Namibia.jpg',info:'Age: 10-14 years\nFood: Meat\nBehavior: Strong, brave, social with pride\nFeatures: King of the jungle, skilled hunter, leader'}},
+tiger:{ar:{name:'نمر',img:'https://upload.wikimedia.org/wikipedia/commons/5/56/Tiger.50.jpg',info:'العمر: 8-10 سنوات\nالغذاء: لحوم\nالسلوك: سريع، قوي، صياد منفرد\nالصفات: حاد الذكاء، قوي البنية، جميل المظهر'} ,en:{name:'Tiger',img:'https://upload.wikimedia.org/wikipedia/commons/5/56/Tiger.50.jpg',info:'Age: 8-10 years\nFood: Meat\nBehavior: Fast, strong, solitary hunter\nFeatures: Highly intelligent, strong build, beautiful appearance'}},
+elephant:{ar:{name:'فيل',img:'https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg',info:'العمر: 60-70 سنة\nالغذاء: نباتات وفواكه\nالسلوك: هادئ، ذكي، اجتماعي في القطيع\nالصفات: ضخم، ذاكرة ممتازة، قوي، ودود'} ,en:{name:'Elephant',img:'https://upload.wikimedia.org/wikipedia/commons/3/37/African_Bush_Elephant.jpg',info:'Age: 60-70 years\nFood: Plants and fruits\nBehavior: Calm, intelligent, social in herd\nFeatures: Huge, excellent memory, strong, friendly'}},
+giraffe:{ar:{name:'زرافة',img:'https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg',info:'العمر: 25 سنة\nالغذاء: أوراق الأشجار\nالسلوك: هادئ، اجتماعي، مراقب جيد\nالصفات: طويل جدًا، أقدام قوية، رقبة طويلة لمراقبة المحيط'} ,en:{name:'Giraffe',img:'https://upload.wikimedia.org/wikipedia/commons/9/9f/Giraffe_standing.jpg',info:'Age: 25 years\nFood: Leaves\nBehavior: Calm, social, good observer\nFeatures: Very tall, strong legs, long neck to observe surroundings'}}
+};
+
+const gallery=document.getElementById('gallery');
+const animalImg=document.getElementById('animalImg');
+const animalName=document.getElementById('animalName');
+const animalInfo=document.getElementById('animalInfo');
+
+for(const key in animals){
+  const img=document.createElement('img');
+  img.src=animals[key][lang].img;
+  img.alt=animals[key][lang].name;
+  img.dataset.key=key;
+  img.onclick=()=>showAnimal(key);
+  gallery.appendChild(img);
+}
+
+function showAnimal(key){
+  const data=animals[key][lang];
+  animalImg.src=data.img;
+  animalName.textContent=data.name;
+  animalInfo.textContent=data.info;
+}
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.gallery img').forEach(img=>{
+    const key=img.dataset.key;
+    img.src=animals[key][lang].img;
+    img.alt=animals[key][lang].name;
+  });
+  if(animalName.textContent){
+    for(const key in animals){
+      if(animals[key][lang].name===animalName.textContent||animals[key][lang==='ar'?'en':'ar'].name===animalName.textContent){
+        showAnimal(key);
+        break;
+      }
+    }
+  }
+}
+</script>
+
+</body>
+</html>
